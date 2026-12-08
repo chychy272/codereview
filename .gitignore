@@ -1,0 +1,7 @@
+.env
+review-output/
+__pycache__/
+*.pyc
+
+# 리뷰 전용 SVN 작업 사본 (REVIEW_WC)
+CURRENT/
