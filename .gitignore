@@ -5,3 +5,7 @@ __pycache__/
 
 # 리뷰 전용 SVN 작업 사본 (REVIEW_WC)
 CURRENT/
+
+# 팀 코드 지식 노트 (사내 모듈 내용) — 공개 저장소에 올리지 않음
+notes/*.md
+!notes/README.md

@@ -42,7 +42,7 @@ python3 collect/crucible.py --list
 python3 collect/run_all.py CR-1234
 
 # Crucible 리뷰가 아직 없을 때 revision 으로 직접
-python3 collect/run_all.py --label manual --revs 54531,54571 --issue GS-13526
+python3 collect/run_all.py --label manual --revs 54531,54571 --issue PROJ-123
 ```
 
 수집이 끝나면 **이 폴더 안의** `review-output/CR-1234/context.md` 가 만들어진다.

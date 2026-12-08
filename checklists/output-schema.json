@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "issue-review findings",
+  "type": "object",
+  "required": ["review_id", "summary", "line_comments", "issue_comments"],
+  "additionalProperties": false,
+  "properties": {
+    "review_id": { "type": "string", "examples": ["CR-1234"] },
+    "issue_key": { "type": ["string", "null"], "examples": ["PROJ-123"] },
+    "revisions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "리뷰 대상 revision 번호"
+    },
+    "requirements": {
+      "type": "array",
+      "description": "패스 1 에서 뽑은 요구사항 체크리스트와 판정",
+      "items": {
+        "type": "object",
+        "required": ["text", "verdict"],
+        "additionalProperties": false,
+        "properties": {
+          "text": { "type": "string", "description": "이슈 본문 표현 그대로" },
+          "verdict": { "enum": ["반영", "미반영", "확인 못 함"] },
+          "evidence": { "type": "string", "examples": ["RequestDaoImpl.java:328-336"] }
+        }
+      }
+    },
+    "verified": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "확인한 것. 어떻게 확인했는지 같이 쓴다"
+    },
+    "not_verified": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "확인하지 못한 것. 왜 못 했는지 같이 쓴다"
+    },
+    "summary": {
+      "type": "string",
+      "description": "전체 코멘트 본문. 확인한 것과 못 한 것을 첫 문단에서 가른다"
+    },
+    "line_comments": {
+      "type": "array",
+      "description": "코드 관련 지적. Crucible 라인 코멘트로 올라간다",
+      "items": {
+        "type": "object",
+        "required": ["priority", "file", "line", "body", "confidence"],
+        "additionalProperties": false,
+        "properties": {
+          "priority": { "enum": ["P1", "P2", "P3", "P4", "P5"] },
+          "file": { "type": "string", "description": "저장소 기준 경로" },
+          "file_revision": { "type": ["string", "null"] },
+          "review_item_id": { "type": ["string", "null"], "description": "review.json 의 reviewItemId" },
+          "line": { "type": "integer", "minimum": 1 },
+          "line_range": {
+            "type": "array",
+            "items": { "type": "integer" },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "body": { "type": "string" },
+          "evidence": { "type": "string" },
+          "confidence": { "enum": ["high", "medium", "low"] }
+        }
+      }
+    },
+    "issue_comments": {
+      "type": "array",
+      "description": "이슈 본문·커밋 메시지 관련 지적. 전체 코멘트에 합쳐진다",
+      "items": {
+        "type": "object",
+        "required": ["priority", "target", "body", "confidence"],
+        "additionalProperties": false,
+        "properties": {
+          "priority": { "enum": ["P1", "P2", "P3", "P4", "P5"] },
+          "target": { "enum": ["issue_body", "commit_message", "test_case", "deployment"] },
+          "section": { "type": ["string", "null"], "examples": ["How", "Test Case"] },
+          "revision": { "type": ["string", "null"], "description": "커밋 메시지 지적일 때" },
+          "body": { "type": "string" },
+          "confidence": { "enum": ["high", "medium", "low"] }
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "model": { "type": "string" },
+        "tokens": { "type": "integer" },
+        "usd": { "type": "number" }
+      }
+    }
+  }
+}
